@@ -3,7 +3,7 @@
   Astral by HTML5 UP
   html5up.net | @ajlkn
   Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-  Ported to Grav by Alexandre Monnot (https://github.com/mayamcdougall)
+  Ported to Grav by Alexandre Monnot (https://github.com/parazite13/grav-theme-astral)
 -->
 <html>
 
@@ -84,8 +84,6 @@
                 <section>
                   <div class="row">
                     {% for item in p.header.gallery %}
-
-{{ dump(item) }}
                     <div class="4u{% if loop.index is divisible by(3) %}${% endif %} 12u$(mobile)">
                       <a href="{{ item.url }}" class="image fit"><img src="{{ p.media[item.image].url }}" alt=""></a>
                     </div>
@@ -117,13 +115,6 @@
                     </div>
                   </div>
                 </form>
-              {% endif %}
-
-              <!-- GithubFeed -->
-              {% if page.meta.github_feed %}
-                {% autoescape false %}
-                  {{ PicoGitHubActivity.body }}
-                {% endautoescape %}
               {% endif %}
 
             </article>
