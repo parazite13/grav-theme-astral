@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  Astral by HTML5 UP
+  html5up.net | @ajlkn
+  Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+  Ported to Grav by Alexandre Monnot (https://github.com/mayamcdougall)
+-->
+<html>
+
+  <head>
+
+    <title>{{ site_title }}</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="description" content="{{ pages.index.meta.description }}">
+    {% if pages.index.meta.robots %}<meta name="robots" content="{{ pages.index.meta.robots }}">{% endif %}
+    <!--[if lte IE 8]><script src="{{ theme_url }}/js/ie/html5shiv.js"></script><![endif]-->
+
+    <link rel="stylesheet" href="{{ theme_url }}/css/main.css" />
+    <noscript><link rel="stylesheet" href="{{ theme_url }}/css/noscript.css" /></noscript>
+    <!--[if lte IE 8]><link rel="stylesheet" href="{{ theme_url }}/css/ie8.css" /><![endif]-->
+
+    {# Open Graph #}
+    <meta property="og:title" content="{{ site.title }}">
+    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:url" content="{{ base_url_absolute }}">
+    <meta property="og:type" content="website">
+
+    {% block assets deferred %}
+      {{ assets.css()|raw }}
+      {{ assets.js()|raw }}
+    {% endblock %}
+
+  </head>
+
+  <body>
+
+    <!-- Wrapper-->
+    <div id="wrapper">
+
+      <!-- Nav -->
+      <nav id="nav">
+        <a href="#me" class="icon fa-{{ page.header.icon }} active"><span>{{ page.title }}</span></a>
+        {% for p in page.children %}
+            <a href="#{{ p.slug }}" class="icon fa-{{ p.header.icon }}"><span>{{ p.title }}</span></a>
+        {% endfor %}
+      </nav>
+
+      <!-- Main -->
+      <div id="main">
+
+        <!-- Me -->
+        <article id="me" class="panel">
+          <header>
+            <h1>{{ site.title }}</h1>
+            <p>{{ site.description }}</p>
+            {% set next_id = '' %}
+            {% for page in page.children %}
+              {% if page.published and not break %}
+                {% set next_id = page.id %}
+                {% set break = true %}
+              {% endif %}
+            {% endfor %}
+          </header>
+          <a class="jumplink pic">
+            <img src="{{ page.media['profile.png'].url }}" alt="" />
+          </a>
+        </article>
+
+        <!-- Pages -->
+        {% for p in page.children %}
+
+          {% if p.published %}
+            <article id="{{ p.slug }}" class="panel">
+              <header>
+                <h2>{{ p.title }}</h2>
+              </header>
+              {{ p.content | raw }}
+
+              <!-- Gallery -->
+              {% if p.header.gallery | length > 0 %}
+                <section>
+                  <div class="row">
+                    {% for item in p.header.gallery %}
+
+{{ dump(item) }}
+                    <div class="4u{% if loop.index is divisible by(3) %}${% endif %} 12u$(mobile)">
+                      <a href="{{ item.url }}" class="image fit"><img src="{{ p.media[item.image].url }}" alt=""></a>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </section>
+              {% endif %}
+
+              <!-- Contact -->
+              {% if p.meta.contact %}
+                <form action="{{ p.header.contact }}" method="post">
+                  <div>
+                    <div class="row">
+                      <div class="6u 12u$(mobile)">
+                        <input type="text" name="name" placeholder="Name" />
+                      </div>
+                      <div class="6u$ 12u$(mobile)">
+                        <input type="text" name="email" placeholder="Email" />
+                      </div>
+                      <div class="12u$">
+                        <input type="text" name="subject" placeholder="Subject" />
+                      </div>
+                      <div class="12u$">
+                        <textarea name="message" placeholder="Message" rows="8"></textarea>
+                      </div>
+                      <div class="12u$">
+                        <input type="submit" value="Send Message" />
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              {% endif %}
+
+              <!-- GithubFeed -->
+              {% if page.meta.github_feed %}
+                {% autoescape false %}
+                  {{ PicoGitHubActivity.body }}
+                {% endautoescape %}
+              {% endif %}
+
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Footer -->
+      <div id="footer">
+        <ul class="copyright">
+          <li>&copy; {{ site.title }}</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ theme_url }}/js/jquery.min.js"></script>
+    <script src="{{ theme_url }}/js/skel.min.js"></script>
+    <script src="{{ theme_url }}/js/skel-viewport.min.js"></script>
+    <script src="{{ theme_url }}/js/util.js"></script>
+    <!--[if lte IE 8]><script src="{{ theme_url }}/js/ie/respond.min.js"></script><![endif]-->
+    <script src="{{ theme_url }}/js/main.js"></script>
+
+    {% block bottom %}
+      {{ assets.js('bottom')|raw }}
+    {% endblock %}
+
+  </body>
+
+</html>
